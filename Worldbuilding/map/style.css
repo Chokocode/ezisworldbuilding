@@ -1,0 +1,232 @@
+/* ====== STYLES DE BASE ====== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #1c1c1c;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Curseur normal partout */
+html, body, #map-canvas {
+  cursor: default !important;
+}
+
+#container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+/* ====== SIDEBAR ====== */
+#sidebar {
+  width: 260px;
+  background-color: #242424;
+  border-right: 2px solid #333;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+#sidebar h2 {
+  margin-top: 0;
+  text-align: center;
+  font-size: 20px;
+}
+
+#zone-search {
+  width: 100%;
+  padding: 5px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 4px;
+  background: #1b1b1b;
+  color: #eee;
+}
+
+#zone-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#zone-list li {
+  background: #333;
+  border: 1px solid #444;
+  border-radius: 4px;
+  margin: 4px 0;
+  padding: 6px 8px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  cursor: pointer;
+}
+#zone-list li:hover {
+  background: #3d3d3d;
+  border-color: #555;
+}
+#zone-list li[aria-selected="true"] {
+  background: #505050;
+  border-color: #777;
+  font-weight: 600;
+}
+
+#rename-zone { border-color: #4b5a3a; }
+#rename-zone:hover { background: #374030; border-color: #5d7048; }
+
+#delete-zone {
+  background-color: #a33;
+  border-color: #763535;
+}
+#delete-zone:hover {
+  background-color: #c33;
+  border-color: #8c3f3f;
+}
+
+/* ====== MAP WRAPPER ====== */
+#map-wrapper {
+  position: relative;
+  flex-grow: 1;
+  background-color: #111;
+  overflow: hidden;
+}
+
+#map-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ====== PANNEAU D’OUTILS ====== */
+#tools-panel {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(40, 40, 40, 0.95);
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 100;
+}
+
+#tools-panel button {
+  background: #333;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+#tools-panel button:hover { background: #444; border-color: #666; }
+#tools-panel button[aria-pressed="true"] { outline: 2px solid #ffd166; }
+
+/* ====== POPUP ZONE ====== */
+#zone-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #2b2b2b;
+  border-radius: 10px;
+  border: 1px solid #555;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  padding: 15px;
+  width: 400px;
+  max-width: 95%;
+  color: #fff;
+  z-index: 1000;
+}
+
+#zone-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#zone-popup-header span { cursor: pointer; font-size: 18px; }
+
+#zone-toolbar {
+  margin: 8px 0;
+  display: none;
+  gap: 6px;
+}
+#zone-toolbar button,
+#zone-toolbar select {
+  background: #333;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 4px 8px;
+  height: 32px;
+  cursor: pointer;
+}
+#zone-toolbar button:hover { background: #444; }
+#zone-popup-description {
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #1e1e1e;
+  padding: 8px;
+  min-height: 80px;
+}
+
+/* ====== TOOLTIP ====== */
+#tooltip {
+  position: absolute;
+  background: #000a;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+  display: none;
+}
+
+/* ====== BOUTON “🛠 Outils” ====== */
+.tools-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 2000;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ffffff26;
+  background: #2b2f33;
+  color: #fff;
+  font: 600 14px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  transition: background 0.2s, transform 0.1s;
+}
+.tools-toggle:hover { background: #343a40; transform: scale(1.03); }
+.tools-toggle[aria-pressed="true"] { outline: 2px solid #ffd166; }
+
+.tools-hidden #tools-panel {
+  display: none !important;
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Focus visibles */
+:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scrollbar */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 10px; border: 2px solid #1c1c1c; }
+*::-webkit-scrollbar-track { background: #1a1a1a; }
+
+/* ====== MODE EMBED (quand chargé dans WB) ====== */
+body.wb-embed .tools-toggle { display: none !important; } /* optionnel */
+body.wb-embed.hide-sidebar #sidebar { display: none !important; }
+body.wb-embed.hide-sidebar #map-wrapper { width: 100%; }
+body.wb-embed.hide-tools #tools-panel { display: none !important; }

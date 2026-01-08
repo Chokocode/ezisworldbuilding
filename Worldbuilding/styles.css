@@ -1,0 +1,838 @@
+:root{
+  --bg:#0b0f17;
+  --panel:#111827;
+  --panel2:#0f172a;
+  --border:#1f2a44;
+
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+
+  /* Nouveau thème : doré */
+  --accent:#c9a24a;         /* doré principal */
+  --accent2:#e3c56f;        /* highlight doré */
+  --danger:#ef4444;
+
+  --shadow: 0 8px 30px rgba(0,0,0,.35);
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+
+  /* Fond plus “charbon” avec touches dorées */
+  background:
+    radial-gradient(1200px 800px at 20% 10%, rgba(201,162,74,.10), transparent 55%),
+    radial-gradient(900px 700px at 90% 30%, rgba(227,197,111,.06), transparent 55%),
+    linear-gradient(180deg, #070a10, var(--bg));
+
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* Layout */
+.app{
+  display:grid;
+  grid-template-columns: 360px 1fr 440px; /* sidebar / canvas / inspector */
+  height:100%;
+  width:100%;
+}
+aside{
+  background:linear-gradient(180deg, var(--panel), var(--panel2));
+  border-right:1px solid var(--border);
+  padding:16px;
+  overflow:auto;
+}
+main{
+  position:relative;
+
+  /* Remplace le bleu/vert par du doré très subtil */
+  background:
+    radial-gradient(1200px 800px at 30% 20%, rgba(201,162,74,.09), transparent 52%),
+    radial-gradient(900px 600px at 70% 70%, rgba(227,197,111,.05), transparent 58%),
+    #060913;
+}
+
+/* Header / Controls */
+.title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.title h1{
+  font-size:16px;
+  margin:0;
+  letter-spacing:.3px;
+  font-weight:700;
+}
+.badge{
+  font-size:11px;
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:4px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.03);
+}
+.toolbar{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+.btn{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+  color:var(--text);
+  padding:10px 10px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:13px;
+  transition:.15s transform, .15s background, .15s border-color, .15s box-shadow;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.btn:hover{
+  background:rgba(201,162,74,.08);
+  border-color: rgba(227,197,111,.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    0 10px 22px rgba(0,0,0,.20);
+}
+.btn:active{ transform: translateY(1px); }
+
+.btn.primary{
+  border-color: rgba(227,197,111,.35);
+  background:rgba(201,162,74,.12);
+}
+.btn.primary:hover{
+  border-color: rgba(227,197,111,.55);
+  background:rgba(201,162,74,.16);
+}
+
+.btn.danger{
+  border-color: rgba(239,68,68,.35);
+  background:rgba(239,68,68,.10);
+}
+.btn.danger:hover{
+  border-color: rgba(239,68,68,.55);
+  background:rgba(239,68,68,.14);
+}
+
+.btn.small{
+  padding:8px 10px;
+  font-size:12px;
+  border-radius:10px;
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.row > *{flex:1}
+.field{
+  margin:10px 0;
+}
+label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+input[type="text"], select, textarea{
+  width:100%;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+  color:var(--text);
+  padding:10px 10px;
+  border-radius:12px;
+  outline:none;
+  font-size:13px;
+  transition:.15s border-color, .15s box-shadow, .15s background;
+}
+input[type="text"]:focus, select:focus, textarea:focus{
+  border-color: rgba(227,197,111,.55);
+  box-shadow: 0 0 0 3px rgba(201,162,74,.12);
+  background: rgba(255,255,255,.04);
+}
+textarea{ min-height:90px; resize:vertical; }
+
+.hint{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.4;
+  margin-top:6px;
+}
+
+/* Node list */
+.section{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+}
+.section h2{
+  margin:0 0 10px;
+  font-size:13px;
+  color:var(--text);
+  font-weight:800;
+  letter-spacing:.2px;
+}
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.item{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.02);
+  padding:10px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:.15s background, .15s border-color, .15s box-shadow, .15s transform;
+}
+.item:hover{
+  background:rgba(255,255,255,.04);
+  border-color: rgba(227,197,111,.25);
+  box-shadow: 0 12px 26px rgba(0,0,0,.18);
+}
+.item:active{ transform: translateY(1px); }
+
+.thumb{
+  width:38px; height:38px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex:0 0 auto;
+}
+.thumb img{ width:100%; height:100%; object-fit:cover; }
+
+.meta{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+.meta .name{
+  font-weight:800;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.meta .sub{
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pill{
+  font-size:11px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:2px 8px;
+  color:var(--muted);
+  background:rgba(255,255,255,.03);
+  flex:0 0 auto;
+}
+
+/* Canvas overlay */
+canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+/* HUD : doré subtil + effet verre */
+.hud{
+  position:absolute;
+  top:14px;
+  right:14px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 12px;
+
+  border:1px solid rgba(227,197,111,.22);
+  border-radius:14px;
+
+  background:
+    linear-gradient(180deg, rgba(17,24,39,.55), rgba(15,23,42,.45));
+
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  user-select:none;
+}
+.hud .k{
+  font-size:11px;
+  color:var(--muted);
+}
+.hud .v{
+  font-size:12px;
+  font-weight:800;
+  color: var(--text);
+}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:1000;
+}
+.modal{
+  width:min(860px, 100%);
+
+  background:
+    linear-gradient(180deg, rgba(17,24,39,.96), rgba(15,23,42,.96));
+
+  border:1px solid rgba(227,197,111,.18);
+  border-radius:20px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+.modal header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  border-bottom:1px solid rgba(227,197,111,.14);
+}
+.modal header .left{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  min-width:0;
+}
+.modal header h3{
+  margin:0;
+  font-size:14px;
+  font-weight:900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.modal header h3::selection{ background: rgba(201,162,74,.25); }
+
+.modal header .x{
+  border:1px solid rgba(227,197,111,.18);
+  background:rgba(255,255,255,.03);
+  color:var(--text);
+  cursor:pointer;
+  border-radius:12px;
+  padding:8px 10px;
+  font-weight:900;
+  transition:.15s background, .15s border-color, .15s transform;
+}
+.modal header .x:hover{
+  background: rgba(201,162,74,.10);
+  border-color: rgba(227,197,111,.45);
+}
+.modal header .x:active{ transform: translateY(1px); }
+
+.modal .content{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap:14px;
+  padding:14px;
+}
+
+.card{
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.02);
+  border-radius:16px;
+  padding:12px;
+}
+.card h4{
+  margin:0 0 10px;
+  font-size:13px;
+  font-weight:900;
+}
+.mini{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.img-preview{
+  width:100%;
+  border-radius:14px;
+  border:1px solid rgba(227,197,111,.16);
+  overflow:hidden;
+  background:rgba(255,255,255,.02);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.img-preview img{
+  width:100%;
+  height:auto;          /* <-- respecte les proportions */
+  display:block;
+  max-height: 360px;    /* sécurité : évite un inspecteur trop grand */
+  object-fit: contain; /* pas de crop */
+}
+
+/* Link list in modal */
+.link-row{
+  display:grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap:10px;
+  align-items:center;
+  margin:10px 0;
+}
+.link-row .btn{
+  flex:0 0 auto;
+  width:auto;
+}
+
+.links-table{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:10px;
+}
+.link-chip{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.02);
+  padding:10px;
+  border-radius:14px;
+  transition:.15s border-color, .15s background;
+}
+.link-chip:hover{
+  border-color: rgba(227,197,111,.22);
+  background: rgba(201,162,74,.06);
+}
+.link-chip .txt{
+  min-width:0;
+}
+.link-chip .txt .top{
+  font-weight:900;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.link-chip .txt .bot{
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.footer-actions{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  padding:12px 14px;
+
+  border-top:1px solid rgba(227,197,111,.12);
+  background:rgba(0,0,0,.10);
+}
+
+/* Helpers */
+.muted{ color:var(--muted); }
+.sep{ height:1px; background:var(--border); margin:12px 0; }
+
+/* Toast */
+.toast{
+  position:absolute;
+  left:14px;
+  bottom:14px;
+  padding:10px 12px;
+
+  border:1px solid rgba(227,197,111,.18);
+  background:rgba(17,24,39,.7);
+
+  border-radius:14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  font-size:12px;
+  color:var(--muted);
+  max-width:480px;
+  pointer-events:none;
+  opacity:0;
+  transform: translateY(8px);
+  transition: .2s opacity, .2s transform;
+}
+.toast.show{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   PROJETS (menu + cartes)
+   ========================================================= */
+
+/* Optionnel : un peu d’air dans la section projets */
+#projectsSection .toolbar{
+  margin-bottom: 10px;
+}
+
+/* Cartes projets : grille grise par défaut */
+.project-card{
+  position:relative;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px;
+  cursor:pointer;
+  overflow:hidden;
+
+  /* fond quadrillé gris */
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 14px),
+    rgba(255,255,255,.02);
+
+  transition:.15s background, .15s border-color, .15s box-shadow, .15s transform;
+}
+
+.project-card:hover{
+  background:
+    repeating-linear-gradient(0deg, rgba(227,197,111,.10) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(90deg, rgba(227,197,111,.10) 0 1px, transparent 1px 14px),
+    rgba(201,162,74,.05);
+  border-color: rgba(227,197,111,.35);
+  box-shadow: 0 12px 26px rgba(0,0,0,.18);
+}
+
+.project-card:active{
+  transform: translateY(1px);
+}
+
+/* Projet actif */
+.project-card.active{
+  border-color: rgba(227,197,111,.65);
+  background:
+    repeating-linear-gradient(0deg, rgba(227,197,111,.16) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(90deg, rgba(227,197,111,.16) 0 1px, transparent 1px 14px),
+    rgba(201,162,74,.08);
+}
+
+/* Si une image est définie : on la met en fond */
+.project-card.has-image{
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Overlay pour garder la lisibilité du texte sur image/grille */
+.project-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(10,12,15,.45), rgba(10,12,15,.82));
+  pointer-events:none;
+}
+
+/* contenu au-dessus de l’overlay */
+.project-card > *{
+  position:relative;
+  z-index:1;
+}
+
+.project-card .top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.project-card .name{
+  font-weight:900;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.project-card .stats{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex:0 0 auto;
+}
+
+.project-card .stat{
+  font-size:11px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:999px;
+  padding:2px 8px;
+  color:var(--muted);
+  background:rgba(255,255,255,.03);
+}
+
+.project-card .sub{
+  margin-top:6px;
+  font-size:11px;
+  color:rgba(156,163,175,.92);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Badge projet actif en haut (dans .title) */
+#activeProjectBadge{
+  border-color: rgba(227,197,111,.25);
+  color: rgba(227,197,111,.95);
+  background: rgba(201,162,74,.08);
+}
+
+/* Le champ file du fond projet : petit ajustement visuel */
+#projectBgFile{
+  padding: 9px 10px;
+}
+
+/* Sur mobile : sidebar en pleine largeur si jamais tu passes en responsive plus tard */
+@media (max-width: 720px){
+  .app{ grid-template-columns: 1fr; grid-template-rows: 48vh 1fr; }
+  aside{ border-right:none; border-bottom:1px solid var(--border); }
+}
+
+/* =========================================================
+   INSPECTEUR (panneau docké à droite)
+   ========================================================= */
+.inspector{
+  background:linear-gradient(180deg, var(--panel), var(--panel2));
+  border-left:1px solid var(--border);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width: 360px;
+}
+
+.inspector-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  border-bottom:1px solid rgba(227,197,111,.14);
+}
+
+.inspector-header .left{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  min-width:0;
+}
+
+.inspector-header h3{
+  margin:0;
+  font-size:14px;
+  font-weight:900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.inspector-body{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow:auto; /* scroll */
+}
+
+.inspector .content{
+  display:grid;
+  grid-template-columns: 1fr; /* 1 colonne dans le panneau (plus lisible) */
+  gap:14px;
+  padding:14px;
+}
+
+.inspector .footer-actions{
+  position:sticky;
+  bottom:0;
+  padding:12px 14px;
+  border-top:1px solid rgba(227,197,111,.12);
+  background: rgba(0,0,0,.14);
+  backdrop-filter: blur(10px);
+}
+
+/* mode réduit (bouton "Réduire") */
+.inspector.is-collapsed{
+  width: 56px;
+  min-width: 56px;
+}
+.inspector.is-collapsed .inspector-body{ display:none; }
+.inspector.is-collapsed .inspector-header .left{ display:none; }
+.inspector.is-collapsed .inspector-header{ justify-content:center; }
+
+/* Mobile: on repasse en 2 lignes */
+@media (max-width: 1100px){
+  .app{
+    grid-template-columns: 360px 1fr; /* inspector passe dessous */
+    grid-template-rows: 1fr 46vh;
+  }
+  .inspector{
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-left:none;
+    border-top:1px solid var(--border);
+    min-width:0;
+  }
+}
+
+/* =========================================================
+   FINITIONS THEME : SELECT (menus déroulants) + bouton CARTE
+   ========================================================= */
+
+/* 1) Menus déroulants (select) : mêmes couleurs que le thème */
+select{
+  appearance:none;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+
+  /* reprend ton style, mais avec une flèche dorée intégrée */
+  padding-right: 34px;
+  background:
+    linear-gradient(45deg, transparent 50%, rgba(227,197,111,.95) 50%) calc(100% - 18px) 55%/6px 6px no-repeat,
+    linear-gradient(135deg, rgba(227,197,111,.95) 50%, transparent 50%) calc(100% - 12px) 55%/6px 6px no-repeat,
+    linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* focus déjà géré chez toi via select:focus, on garde */
+
+/* 2) Options (liste déroulée)
+   NB: le rendu dépend du navigateur/OS ; ces règles marchent bien sur Firefox,
+   et sont parfois partiellement ignorées sur Chrome/Safari (comportement normal). */
+select option{
+  background: var(--panel);
+  color: var(--text);
+}
+select option:checked{
+  background: rgba(201,162,74,.22);
+  color: var(--text);
+}
+
+/* 3) Variante "select dans un fond plus sombre" (si besoin) */
+select:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+/* 4) Bouton "Carte"
+   - Si ton bouton a déjà la classe .btn : rien à faire, il est couvert.
+   - Sinon, on couvre quelques cas courants (id / classe). */
+#btnMap, #mapBtn, #openMapBtn, .btn-map, button[data-action="map"]{
+  border:1px solid rgba(227,197,111,.35);
+  background:rgba(201,162,74,.12);
+  color:var(--text);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  border-radius:12px;
+  padding:10px 10px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:13px;
+  transition:.15s transform, .15s background, .15s border-color, .15s box-shadow;
+}
+#btnMap:hover, #mapBtn:hover, #openMapBtn:hover, .btn-map:hover, button[data-action="map"]:hover{
+  border-color: rgba(227,197,111,.55);
+  background:rgba(201,162,74,.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.06),
+    0 10px 22px rgba(0,0,0,.20);
+}
+#btnMap:active, #mapBtn:active, #openMapBtn:active, .btn-map:active, button[data-action="map"]:active{
+  transform: translateY(1px);
+}
+
+/* ✅ Compat: supporte project-card (kebab) ET projectCard (camel) */
+.project-card, .projectCard{
+  position:relative;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px;
+  cursor:pointer;
+  overflow:hidden;
+
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 14px),
+    rgba(255,255,255,.02);
+
+  transition:.15s background, .15s border-color, .15s box-shadow, .15s transform;
+}
+
+.project-card:hover, .projectCard:hover{
+  background:
+    repeating-linear-gradient(0deg, rgba(227,197,111,.10) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(90deg, rgba(227,197,111,.10) 0 1px, transparent 1px 14px),
+    rgba(201,162,74,.05);
+  border-color: rgba(227,197,111,.35);
+  box-shadow: 0 12px 26px rgba(0,0,0,.18);
+}
+
+.project-card::after, .projectCard::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(10,12,15,.45), rgba(10,12,15,.82));
+  pointer-events:none;
+}
+
+.project-card > *, .projectCard > *{
+  position:relative;
+  z-index:1;
+}
+
+/* Titres/meta : supporte tes classes actuelles */
+.projectTitle{ font-weight:900; font-size:13px; }
+.projectMeta{ margin-top:6px; font-size:11px; color:rgba(156,163,175,.92); }
+
+/* ✅ Support des champs spécifiques (number/date) */
+input[type="number"],
+input[type="date"]{
+  width:100%;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+  color:var(--text);
+  padding:10px 10px;
+  border-radius:12px;
+  outline:none;
+  font-size:13px;
+  transition:.15s border-color, .15s box-shadow, .15s background;
+}
+
+input[type="number"]:focus,
+input[type="date"]:focus{
+  border-color: rgba(227,197,111,.55);
+  box-shadow: 0 0 0 3px rgba(201,162,74,.12);
+  background: rgba(255,255,255,.04);
+}
+
+/* ✅ Checkbox lisible dans un thème sombre */
+input[type="checkbox"]{
+  width:18px;
+  height:18px;
+  accent-color: var(--accent);
+  cursor:pointer;
+}
+
+/* Dans tes rows, sinon le checkbox se colle en haut */
+.type-fields .row{
+  align-items:flex-start;
+}
+

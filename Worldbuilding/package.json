@@ -1,0 +1,19 @@
+{
+  "name": "worldbuilding",
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "esbuild entry.ts --bundle --outfile=dist/bundle.js --platform=browser --target=es2020",
+    "dev": "esbuild entry.ts --bundle --outfile=dist/bundle.js --platform=browser --target=es2020 --watch"
+  },
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

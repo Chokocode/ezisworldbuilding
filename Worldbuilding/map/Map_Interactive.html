@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carte Interactive</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Bouton global pour afficher/masquer les outils -->
+  <button id="toggle-tools" class="tools-toggle" aria-pressed="false" title="Afficher/masquer les outils">
+    🛠 Outils
+  </button>
+
+  <div id="container">
+    <!-- Barre latérale -->
+    <aside id="sidebar">
+      <h2>Zones</h2>
+      <input type="text" id="zone-search" placeholder="Rechercher une zone..." />
+      <ul id="zone-list"></ul>
+      <button id="rename-zone" title="Renommer la zone sélectionnée">✍️ Renommer</button>
+      <button id="delete-zone" title="Supprimer la zone sélectionnée">🗑️ Supprimer la zone</button>
+    </aside>
+
+    <!-- Zone carte + outils -->
+    <main id="map-wrapper">
+      <canvas id="map-canvas"></canvas>
+
+      <!-- Panneau d’outils -->
+      <div id="tools-panel" aria-label="Outils de dessin et d'édition">
+        <!-- Sélection d'image de carte -->
+        <button id="choose-map" title="Choisir une image de carte">🖼️ Importer une image</button>
+        <input type="file" id="map-file" accept="image/*" style="display:none;" />
+
+        <!-- Outils de zones -->
+        <button id="toggle-edit" title="Créer une nouvelle zone">✏️ Créer une zone</button>
+        <button id="toggle-hole" title="Dessiner un trou dans une zone">🕳️ Trouer une zone</button>
+        <button id="toggle-visibility" title="Afficher/Masquer toutes les zones">👁️ Voir les zones</button>
+        <button id="toggle-modify" title="Modifier une zone (déplacer des sommets)">🛠️ Modifier les points</button>
+        <button id="add-vertex" title="Ajouter un sommet à la zone sélectionnée">➕ Ajouter un point</button>
+        <button id="remove-vertex" title="Supprimer un sommet de la zone sélectionnée">➖ Retirer un point</button>
+        <button id="toggle-measure" title="Mesurer une distance">📏 Mesure</button>
+        <button id="toggle-scale" title="Étalonner l’échelle">📏 Échelle</button>
+        <button id="calc-area" class="tool-button" title="Calculer l’aire de la zone sélectionnée (utilise l’échelle)">📐 Aire</button>
+
+        <!-- Import / Export -->
+        <button id="export-json" title="Exporter les zones en JSON">📤 Exporter les zones</button>
+        <input type="file" id="import-json" accept=".json" style="display:none;" />
+        <button id="import-button" title="Importer des zones depuis un JSON">📥 Importer des zones</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Popup d’information/édition d’une zone -->
+  <div id="zone-popup" style="display:none;">
+    <div id="zone-popup-content">
+      <div id="zone-popup-header">
+        <span id="zone-popup-edit" title="Éditer la description">✏️</span>
+        <h3 id="zone-popup-title"></h3>
+        <span id="zone-popup-close" title="Fermer la fenêtre">✖</span>
+      </div>
+
+      <div id="zone-toolbar" style="display:none;">
+        <button data-cmd="bold" title="Gras"><b>B</b></button>
+        <button data-cmd="italic" title="Italique"><i>I</i></button>
+        <button data-cmd="underline" title="Souligner"><u>U</u></button>
+
+        <label for="font-size-select">Taille :</label>
+        <select id="font-size-select">
+          <option value="1">Très petit</option>
+          <option value="2">Petit</option>
+          <option value="3" selected>Normal</option>
+          <option value="4">Grand</option>
+          <option value="5">Très grand</option>
+          <option value="6">Énorme</option>
+          <option value="7">Maxi</option>
+        </select>
+      </div>
+
+      <div id="zone-popup-description" contenteditable="false"></div>
+    </div>
+  </div>
+
+  <!-- Tooltip générique (facultatif) -->
+  <div id="tooltip"></div>
+
+  <script src="script/config.js"></script>
+  <script src="script/state.js"></script>
+  <script src="script/storage.js"></script>
+  <script src="script/render.js"></script>
+  <script src="script/geometry.js"></script>
+  <script src="script/sidebar.js"></script>
+  <script src="script/popup.js"></script>
+  <script src="script/bridge.js"></script>
+  <script src="script/tools.js"></script>
+  <script src="script/interactions.js"></script>
+  <script src="script/main.js"></script>
+</body>
+</html>
